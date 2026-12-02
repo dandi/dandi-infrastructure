@@ -43,6 +43,14 @@ resource "aws_route53_record" "atlas" {
   records = ["dandi.github.io."]
 }
 
+resource "aws_route53_record" "bican" {
+  zone_id = aws_route53_zone.dandi.zone_id
+  name    = "bican"
+  type    = "CNAME"
+  ttl     = "300"
+  records = ["dandi.github.io."]
+}
+
 resource "aws_route53_record" "docs" {
   zone_id = aws_route53_zone.dandi.zone_id
   name    = "docs"
