@@ -73,6 +73,12 @@ resource "heroku_formation" "api_sandbox_checksum_worker" {
   quantity = 1
 }
 
+# The cache used for API rate limiting, exposed to the app as "REDIS_URL"
+resource "heroku_addon" "api_sandbox_redis" {
+  app_id = module.api_sandbox_heroku.app_id
+  plan   = "heroku-redis:mini"
+}
+
 resource "aws_route53_record" "api_sandbox_heroku" {
   zone_id = aws_route53_zone.dandi_sandbox.zone_id
   name    = "api"
