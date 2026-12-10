@@ -72,6 +72,12 @@ resource "heroku_formation" "api_checksum_worker" {
   quantity = 1
 }
 
+# The cache used for API rate limiting, exposed to the app as "REDIS_URL"
+resource "heroku_addon" "api_redis" {
+  app_id = module.api_heroku.app_id
+  plan   = "heroku-redis:premium-0"
+}
+
 resource "aws_route53_record" "api_heroku" {
   zone_id = aws_route53_zone.dandi.zone_id
   name    = "api"
